@@ -1,12 +1,6 @@
 name: EAS Build — PDFX Android
 
 on:
-  push:
-    branches:
-      - master
-    paths:
-      - 'artifacts/mobile/**'
-      - '.github/workflows/eas-build.yml'
   workflow_dispatch:
     inputs:
       profile:
@@ -17,6 +11,10 @@ on:
         options:
           - production
           - preview
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
