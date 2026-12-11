@@ -1,39 +1,39 @@
-﻿<div align="center">
-  <img src="https://via.placeholder.com/1200x300/0d1117/00d2ff?text=Zero-Play-Store+-+Offline+First+App+Platform" alt="Zero-Play-Store Banner" width="100%" />
-  <br />
-  <h1>📱 Zero-Play-Store</h1>
-  <p><strong>An Offline-First Flutter Application — No Play Store Required</strong></p>
+# PDFX (Replit workspace snapshot)
 
-  <p>
-    <img src="https://img.shields.io/badge/Framework-Flutter-02569B?style=for-the-badge&logo=flutter" alt="Flutter" />
-    <img src="https://img.shields.io/badge/Language-Dart-0175C2?style=for-the-badge&logo=dart" alt="Dart" />
-    <img src="https://img.shields.io/badge/Architecture-Monorepo-8A2BE2?style=for-the-badge" alt="Monorepo" />
-    <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" />
-  </p>
-</div>
+The working folder for **PDFX**, an offline PDF editor for Android and iOS: open a PDF on the device, then merge, split, compress, sign, protect, watermark, fill forms, bookmark and view it. No account, no upload.
 
----
+This is a snapshot of the Replit pnpm workspace. A later snapshot of the same project is [zero-play-build](https://github.com/Bilal140202/zero-play-build); the two differ only in small edits to the mobile app.
 
-## 🌟 Overview
-**Zero-Play-Store** is a privacy-respecting, offline-first Flutter application that operates entirely without Google Play Store dependencies. Focused on document management and PDF editing, it gives users full control over their data.
+## What is in it
 
-## 🚀 Key Features
-- 🔌 **Fully Offline:** Core functionality works without any internet connection.
-- 📄 **PDF Management:** Advanced document viewing and editing capabilities.
-- 🛡️ **Privacy First:** Zero reliance on Google Play Services or external telemetry.
-- 🏗️ **Monorepo Architecture:** Organized with pnpm workspace for scalable tooling.
+```
+artifacts/mobile/          the Expo (React Native) app - the actual PDFX client
+  app/                     one screen per tool: merge, split, compress, sign, protect,
+                           watermark, forms, pages, bookmarks, viewer, todo, settings
+artifacts/api-server/      Express 5 API server (Drizzle, Zod)
+artifacts/mockup-sandbox/  UI mockup scratch space
+lib/api-spec/              OpenAPI spec the clients are generated from
+lib/api-zod/               generated request/response schemas
+lib/api-client-react/      generated React Query client
+lib/db/                    database schema and client
+attached_assets/           screenshots and the original "PDFX master plan" text
+replit.md                  product notes: the Obsidian Pro palette and the screen list
+```
 
-## 🛠️ Technology Stack
-- **Mobile Framework:** Flutter / Dart
-- **Build Tooling:** pnpm (workspace)
-- **CI/CD:** GitHub Actions
+## Run it
 
-## 📦 Getting Started
-`ash
-git clone https://github.com/Bilal140202/Zero-Play-Store.git
-flutter pub get
-flutter run
-`
+Requires Node 20+ and pnpm 10 (the workspace refuses npm and yarn).
 
-## 📜 License
-This project is licensed under the MIT License.
+```bash
+pnpm install
+pnpm run build
+```
+
+The mobile dev script expects Replit environment variables (`REPLIT_DEV_DOMAIN`, `REPL_ID`, `PORT`); outside Replit, replace it with a plain `expo start`. The mobile app also has EAS build workflows under `.eas/workflows/`.
+
+## What it does not do
+
+- Not published to any store. No signed release build is in the repo.
+- No tests and no CI.
+- `.ai_build_plan.md` says the app is Flutter; it is not. The app is Expo/React Native, and `replit.md` is the accurate description.
+- It is a build-session snapshot, so expect half-finished screens.
